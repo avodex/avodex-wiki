@@ -1,5 +1,7 @@
 # Perp Bots
 
+**Language**: **English** · [中文](zh/Perp-Bots.md)
+
 > **Status: design.** Forward-looking architecture for Avodex perpetual futures. See [Perpetual Futures](Perpetuals.md) for the overview, and [Grid Trading](Grid-Trading.md) / [DCA Bot](DCA-Bot.md) for the spot bots these build on.
 
 Avodex's [grid](Grid-Trading.md) and [DCA](DCA-Bot.md) bots trade spot today. On perpetuals the same bot engine carries over — the lifecycle, the just-in-time funding model, idempotent execution, and reconciliation are all reused — but one deep spot assumption has to be replaced: a spot bot **holds the base coin**, while a perp bot **holds a position backed by margin.**

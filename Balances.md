@@ -1,5 +1,7 @@
 # Balances
 
+**Language**: **English** · [中文](zh/Balances.md)
+
 Funds move through a few distinct contexts. Keeping them straight avoids confusion about "where is my balance."
 
 - **Trading balance** — held by the matching engine; this is what's used to place and fill orders. It is the authoritative balance for trading.
@@ -13,3 +15,5 @@ Funds move through a few distinct contexts. Keeping them straight avoids confusi
 
 ## Integrity
 Every balance change is recorded with an audit trail, and balances are periodically reconciled so the per-bot accounting always matches the pool total.
+
+See also: [Ledger Integrity](Ledger-Integrity.md) · [Deposits & Withdrawals](Deposits-and-Withdrawals.md) · [Order Reconciliation](Order-Reconciliation.md).

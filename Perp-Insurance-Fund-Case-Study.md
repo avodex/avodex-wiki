@@ -1,5 +1,7 @@
 # Case Study: How a Meme Coin Drained a Perp Venue's Insurance Fund
 
+**Language**: **English** · [中文](zh/Perp-Insurance-Fund-Case-Study.md)
+
 > **Status: design.** This page studies a **public, external** incident on another perpetuals venue (Hyperliquid, March 2025) and explains the design principles Avodex's [insurance fund](Perp-Liquidation.md#insurance-fund) and [risk engine](Perp-Risk-Engine.md) adopt in response. Forward-looking; not a description of a shipped feature.
 
 The single most important property of a perp insurance fund is that it must **never become an unbounded, forced counterparty of last resort.** The clearest lesson in why comes from a real incident, so we study it directly.

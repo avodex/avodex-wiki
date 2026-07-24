@@ -1,5 +1,7 @@
 # Perpetual Futures
 
+**Language**: **English** · [中文](zh/Perpetuals.md)
+
 > **Status: design.** This page describes how perpetual futures are designed to work on Avodex's in-house matching engine. It is forward-looking architecture, written at a conceptual level.
 
 A **perpetual** ("perp") is a leveraged contract that tracks a spot index with no expiry. Avodex's perps are **linear, USDT-margined**: one contract equals one unit of the base asset, profit and loss settle in USDT, and the collateral you post is USDT.

@@ -1,5 +1,7 @@
 # Architecture
 
+**Language**: **English** · [中文](zh/Architecture.md)
+
 Avodex is layered: a web app and an API layer in front of an in-house matching engine, with a separate grid-trading service and an on-chain deposit path.
 
 ```
@@ -23,3 +25,5 @@ Avodex is layered: a web app and an API layer in front of an in-house matching e
 ## Design principles
 - **Authoritative ledgers** — the matching engine is the source of truth for trades and balances. See [Balances](Balances.md).
 - **Confirm, don't assume** — fills are confirmed against authoritative trade data rather than inferred from ambiguous signals. See [Order Reconciliation](Order-Reconciliation.md).
+
+See also: [Ledger Integrity](Ledger-Integrity.md) · [Overview](Overview.md) · [Balances](Balances.md).

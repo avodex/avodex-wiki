@@ -1,5 +1,7 @@
 # 架构
 
+**语言**：[English](../Architecture.md) · **中文**
+
 Avodex 采用分层设计：Web 应用与 API 层位于自研撮合引擎之前，另有一个独立的网格交易服务和一条链上充值路径。
 
 ```
@@ -23,3 +25,5 @@ Avodex 采用分层设计：Web 应用与 API 层位于自研撮合引擎之前�
 ## 设计原则
 - **权威账本** — 撮合引擎是成交与余额的权威来源。参见[余额](Balances.md)。
 - **确认，而非假设** — 成交依据权威成交数据来确认，而非从含糊的信号中推断。参见[订单对账](Order-Reconciliation.md)。
+
+另见：[账本完整性](Ledger-Integrity.md) · [概览](Overview.md) · [余额](Balances.md)。

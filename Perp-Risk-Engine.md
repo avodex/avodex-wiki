@@ -1,5 +1,7 @@
 # Perp Risk Engine — Limits, Cross-Margin & Auto-Deleveraging
 
+**Language**: **English** · [中文](zh/Perp-Risk-Engine.md)
+
 > **Status: design.** Forward-looking architecture for Avodex perpetual futures, beyond the first iteration. See [Perpetual Futures](Perpetuals.md) and [Perp Liquidation](Perp-Liquidation.md).
 
 Beyond the first iteration (isolated margin, single-position liquidation, insurance-fund backstop), three layers harden the perp risk model. They are **orthogonal and interlocking**: one prevents, one improves capital efficiency, one backstops.

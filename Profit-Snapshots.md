@@ -1,5 +1,7 @@
 # Profit Snapshots
 
+**Language**: **English** · [中文](zh/Profit-Snapshots.md)
+
 Bot profit curves (in the portfolio and on share posters) are backed by a **periodic snapshot series**, not by recomputing history on demand.
 
 ## How it works

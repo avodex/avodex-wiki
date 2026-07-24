@@ -1,5 +1,7 @@
 # Self-Trade Prevention (STP)
 
+**Language**: **English** · [中文](zh/Self-Trade-Prevention.md)
+
 **STP** is a matching-engine safety feature: it prevents a single account from trading against its own resting orders (which would be wash trading and would distort fills).
 
 Avodex's engine uses an **expire-taker** policy — if an incoming (taker) order would match a resting order from the **same account**, the taker order is expired instead of executing.

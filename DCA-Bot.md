@@ -1,5 +1,7 @@
 # DCA Bot
 
+**Language**: **English** · [中文](zh/DCA-Bot.md)
+
 A **DCA bot** (dollar-cost averaging, 定投) buys a fixed amount on a fixed schedule, spreading entries over time instead of timing the market.
 
 ## Modes

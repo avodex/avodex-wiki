@@ -1,5 +1,7 @@
 # Overview
 
+**Language**: **English** · [中文](zh/Overview.md)
+
 Avodex is a decentralized exchange offering:
 
 - **Spot trading** across listed pairs (e.g. AVT/USDT).
