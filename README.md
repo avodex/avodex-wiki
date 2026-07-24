@@ -4,6 +4,8 @@
 
 - 🌐 https://avodex.ai · GitHub: https://github.com/avodex
 
+**Language**: **English** · [中文](zh/README.md)
+
 ## Contents
 - [Overview](Overview.md)
 - [Architecture](Architecture.md)
