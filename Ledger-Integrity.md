@@ -31,7 +31,7 @@ When an order rests, it **reserves** funds; when it fills or cancels, that reser
 
 > **Σ(reserve + release) = 0** — no order leaves residue in escrow.
 
-A continuous watchdog asserts this across terminal orders. A negative residue means funds were locked and never returned to the user — so it is surfaced as a **first-class "user funds stuck" signal**, detected by invariant rather than waited for as a support ticket.
+A continuous watchdog asserts this across terminal orders. A negative residue means funds were locked and never returned to the user — so it is surfaced as a **first-class "user funds stuck" signal**, detected by invariant rather than waited for as a support ticket. Because the watchdog reads the projection, a flagged residue is first **confirmed against the authoritative engine balance** (invariant B) before it is treated as a real loss — an incomplete projection (invariant G) can show a residue the engine's own ledger does not.
 
 ### D — A projection guard replicates the authority's predicate, not a proxy
 When the read-model decides whether to project an order's reservation, it must answer *"does this order rest on the book?"* using the **exact predicate the engine uses** (from the order's time-in-force and type), not a status label that merely *correlates* with resting. Guarding on a proxy signal projects phantom reservations for orders that never rested (for example, immediate-or-cancel orders that partially fill and then expire). The rule generalises: **derive a read-model from the same predicate as the authority, never from a proxy for it.**
@@ -45,6 +45,9 @@ When a discrepancy must be repaid, each unit is **attributed to authoritative st
 > **owed = real inflows (on-chain deposits + entitlements) − outflows (withdrawals) − current authoritative holdings**
 
 — all evaluated in authoritative units. Every credit is written under an **idempotent key** and **re-verified live against its target** afterward. The aggregate Σ-difference is **never** minted, because (per failure mode 5) a credit written to fix drift is a ledger row that would otherwise re-enter the very sum it was meant to close. This also caps naïve per-surface figures: a single ledger's local shortfall is only *real* to the extent the whole-user identity confirms it.
+
+### G — The projection covers every path that moves reserved funds
+A read-model can guard the right predicate (invariant D) and still be **incomplete**. The engine moves reserved funds on more than the obvious place-and-fill path: housekeeping such as clearing a crossed book, and other engine-internal adjustments to a resting order's quantity, also release or consume escrow. **Every** reserve, release, and fill the engine commits to its authoritative ledger must reach the projection — if one class of these effects is omitted, the read-model under-counts a maker's returned escrow and reports a *phantom* breach of the escrow-closure invariant (C) even though the engine's own ledger is balanced and no user funds are stuck. The rule: **a projection must be exhaustive over the authority's committed effects, not merely correct on the ones it happens to emit.** This completeness sits beside invariant D — D fixes *which* orders get projected, G fixes that *no committed effect is dropped* — and it is why a suspected escrow breach is always confirmed against the authoritative balance (invariant B) before it is treated as real.
 
 ## The one-line takeaway
 
