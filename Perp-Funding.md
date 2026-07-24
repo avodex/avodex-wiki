@@ -1,5 +1,7 @@
 # Perp Funding
 
+**Language**: **English** · [中文](zh/Perp-Funding.md)
+
 > **Status: design.** Forward-looking architecture for Avodex perpetual futures. See [Perpetual Futures](Perpetuals.md) for the overview.
 
 **Funding** is the mechanism that keeps a perpetual's price tethered to its spot index. Because a perp never expires, periodic funding payments nudge the contract back toward the index: when the perp trades at a premium, longs pay shorts; at a discount, shorts pay longs.

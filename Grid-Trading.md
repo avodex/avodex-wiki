@@ -1,5 +1,7 @@
 # Grid Trading
 
+**Language**: **English** · [中文](zh/Grid-Trading.md)
+
 A **grid bot** profits from price oscillation by placing staggered buy and sell limit orders across a price range.
 
 ## Parameters

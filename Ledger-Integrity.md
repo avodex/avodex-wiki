@@ -1,5 +1,7 @@
 # Ledger Integrity: Failure Modes and Invariants
 
+**Language**: **English** · [中文](zh/Ledger-Integrity.md)
+
 > This page catalogues the **structural failure modes** that threaten a hybrid on-chain / off-chain exchange ledger, and the **invariants** Avodex enforces against them. Like the perp [adversarial-lessons survey](Perp-Adversarial-Lessons.md), it is principle-based: it describes *how the accounting is kept correct*, and intentionally omits incident, operational, and infrastructure detail.
 
 An exchange like Avodex keeps value across several accounting surfaces at once — on-chain custody, the matching engine's authoritative in-memory ledger, a durable projection (read-model) of that ledger, per-bot [sub-ledgers](Balances.md), and the app-facing account balance. Almost no ledger bug is a "hack." Instead — exactly as with the [perp failure modes](Perp-Adversarial-Lessons.md) — **an assumption baked into the accounting quietly fails**, and the surfaces drift apart. Cataloguing those assumptions lets a venue enforce a machine-checked invariant for each, rather than discovering drift in production.

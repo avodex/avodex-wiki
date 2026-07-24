@@ -1,5 +1,7 @@
 # Perp Mark Price
 
+**Language**: **English** · [中文](zh/Perp-Mark-Price.md)
+
 > **Status: design.** Forward-looking architecture for Avodex perpetual futures. See [Perpetual Futures](Perpetuals.md) for the overview.
 
 A perpetual's **mark price** is the reference price used to value positions, settle [funding](Perp-Funding.md), and trigger [liquidation](Perp-Liquidation.md). It is deliberately **not** the last trade price — basing those decisions on the last print would let a single thin-book trade move someone's collateral or trigger their liquidation.

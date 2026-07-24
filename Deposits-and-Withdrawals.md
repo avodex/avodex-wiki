@@ -1,5 +1,7 @@
 # Deposits & Withdrawals
 
+**Language**: **English** · [中文](zh/Deposits-and-Withdrawals.md)
+
 ## Deposit (on-chain → trading balance)
 1. **Approve** the deposit vault to move your tokens.
 2. **Deposit** into the vault; it pulls your tokens and emits an on-chain deposit event.
@@ -12,3 +14,5 @@ Withdrawals return funds from your Avodex balance to your wallet. On-chain withd
 
 ## Contracts
 Contract addresses are published as the protocol deploys to each network. The Monad ecosystem listing tracks them as they go live; see the protocol entry in the Monad ecosystem registry.
+
+See also: [Ledger Integrity](Ledger-Integrity.md) · [Balances](Balances.md).

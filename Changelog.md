@@ -1,5 +1,7 @@
 # Changelog
 
+**Language**: **English** · [中文](zh/Changelog.md)
+
 Sanitized, user-visible highlights. Conceptual details live on the linked pages.
 
 ## 2026-07

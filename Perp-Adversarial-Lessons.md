@@ -1,5 +1,7 @@
 # Adversarial Lessons: Recurring Failure Modes in Perp DEXs
 
+**Language**: **English** · [中文](zh/Perp-Adversarial-Lessons.md)
+
 > **Status: design.** This page surveys **public, external** perpetual-DEX incidents (primarily on Hyperliquid, 2024–2026) and the design principles Avodex's perp engine adopts in response. It builds on the single-incident [insurance-fund case study](Perp-Insurance-Fund-Case-Study.md). Forward-looking; not a description of shipped features.
 
 The [meme-coin vault drain](Perp-Insurance-Fund-Case-Study.md) was not a one-off — it was one instance of a **recurring pattern.** Studying the wider history makes the pattern obvious: in almost every case, no code was "hacked." Instead, **an assumption baked into the original design failed under adversarial pressure.** This page catalogues those assumptions so a perp venue can pre-empt them rather than discover them in production.

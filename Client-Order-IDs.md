@@ -1,5 +1,7 @@
 # Client Order IDs
 
+**Language**: **English** · [中文](zh/Client-Order-IDs.md)
+
 Every order Avodex places carries a **client order id** — a label chosen by whoever creates the order. The matching engine treats the pair **(account, client order id)** as an **idempotency key**: within a time window, re-submitting the same pair returns the *original* result instead of creating a second order. This makes order placement safe to retry over an unreliable network — a retried request can never accidentally double-place.
 
 ## One id, one live order

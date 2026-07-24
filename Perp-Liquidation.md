@@ -1,5 +1,7 @@
 # Perp Liquidation & Insurance Fund
 
+**Language**: **English** · [中文](zh/Perp-Liquidation.md)
+
 > **Status: design.** Forward-looking architecture for Avodex perpetual futures. See [Perpetual Futures](Perpetuals.md) for the overview.
 
 When a leveraged position's losses erode its collateral toward zero, the position must be closed before it goes underwater. **Liquidation** is how the engine does this safely; the **insurance fund** is the backstop that absorbs the rare cases where market liquidity isn't enough.

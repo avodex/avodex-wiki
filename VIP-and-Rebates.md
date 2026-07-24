@@ -1,5 +1,7 @@
 # VIP Tiers & Referral Rebates
 
+**Language**: **English** · [中文](zh/VIP-and-Rebates.md)
+
 ## VIP tiers
 Trading fees are tiered: higher rolling volume → lower maker/taker fees and a higher referral-rebate share. Tiers are re-evaluated daily at UTC midnight from trading volume (a user's own and their team's).
 
