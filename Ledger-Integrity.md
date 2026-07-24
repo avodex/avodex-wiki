@@ -1,0 +1,53 @@
+# Ledger Integrity: Failure Modes and Invariants
+
+> This page catalogues the **structural failure modes** that threaten a hybrid on-chain / off-chain exchange ledger, and the **invariants** Avodex enforces against them. Like the perp [adversarial-lessons survey](Perp-Adversarial-Lessons.md), it is principle-based: it describes *how the accounting is kept correct*, and intentionally omits incident, operational, and infrastructure detail.
+
+An exchange like Avodex keeps value across several accounting surfaces at once — on-chain custody, the matching engine's authoritative in-memory ledger, a durable projection (read-model) of that ledger, per-bot [sub-ledgers](Balances.md), and the app-facing account balance. Almost no ledger bug is a "hack." Instead — exactly as with the [perp failure modes](Perp-Adversarial-Lessons.md) — **an assumption baked into the accounting quietly fails**, and the surfaces drift apart. Cataloguing those assumptions lets a venue enforce a machine-checked invariant for each, rather than discovering drift in production.
+
+## The failure modes
+
+| Class | The assumption that fails | What it produces |
+|---|---|---|
+| **1 — Untyped money** | "An amount is just a number." | A base-unit integer read as a human-decimal amount, or one asset's decimals applied to another (on-chain vs engine scaling). Silent phantom or mis-scaled balances. |
+| **2 — Unreconciled parallel ledgers** | "The surfaces agree because they consume the same events." | The projection, sub-ledgers, and engine state drift apart with no invariant tying them; the drift is invisible until someone sums it. |
+| **3 — Mint-before-conservation** | "Off-chain credit is safe because it's rare and reviewed." | The capability to credit a balance exists *before* a structural guarantee that every credit is backed. An unbacked or duplicated credit is indistinguishable from a real deposit. |
+| **4 — Non-conserving recovery** | "Snapshot + replay restores the exact state." | Recovery reloads balances without checking them against an authoritative commitment, so it can silently drop or double-count rows — including previously-applied corrections. |
+| **5 — Compensation by estimation** | "Reconcile the drift by crediting the aggregate difference." | Repaying from a Σ-difference instead of per-item attribution over-pays or double-pays — because the corrective credit is *itself* a new ledger row that re-enters the sum. |
+
+These interlock: untyped money **creates** drift, unreconciled ledgers **hide** it, mint-before-conservation lets a *fix* become a new error, non-conserving recovery **reintroduces** already-healed drift, and estimation-based compensation **multiplies** it. The defence is the same shape as the perp lessons — treat each assumption as an attack target and enforce an invariant, not a happy path.
+
+## The invariants
+
+### A — Money is typed
+Every amount carries its **asset and decimals**; conversions between contexts are explicit and total, never implicit. The scale from on-chain token decimals to canonical engine units is **chain-driven and single-authority** — exactly one component owns it, and any static decimals tables are cross-checked against that authority at start-up. An amount without a unit is treated as a bug, not a number.
+
+### B — The engine ledger is authoritative; projections may lag
+The matching engine's in-memory balance is the **gold standard** (see [Balances](Balances.md)). The durable projection is a *read-model* that can lag or drift, and is **never** the basis for moving money. Reconciliation, audits, and compensation all anchor on **signed authoritative reads** of the engine — never on projection sums. This is the same "confirm, don't assume" rule the [order reconciliation](Order-Reconciliation.md) uses for fills, applied to balances.
+
+### C — Escrow closes to zero
+When an order rests, it **reserves** funds; when it fills or cancels, that reserve is **consumed by the fill or released** back. So every *terminal* order must satisfy:
+
+> **Σ(reserve + release) = 0** — no order leaves residue in escrow.
+
+A continuous watchdog asserts this across terminal orders. A negative residue means funds were locked and never returned to the user — so it is surfaced as a **first-class "user funds stuck" signal**, detected by invariant rather than waited for as a support ticket.
+
+### D — A projection guard replicates the authority's predicate, not a proxy
+When the read-model decides whether to project an order's reservation, it must answer *"does this order rest on the book?"* using the **exact predicate the engine uses** (from the order's time-in-force and type), not a status label that merely *correlates* with resting. Guarding on a proxy signal projects phantom reservations for orders that never rested (for example, immediate-or-cancel orders that partially fill and then expire). The rule generalises: **derive a read-model from the same predicate as the authority, never from a proxy for it.**
+
+### E — Recovery verifies before it serves
+After a node rebuilds state from snapshot + replay, the reconstructed balances are **checked against an authoritative baseline / commitment before the node serves traffic**; a mismatch **fails closed** rather than serving silently-wrong state. Anchoring the *balance* state to a commitment — not only the trade history — is what makes recovery conservation-checkable in the first place.
+
+### F — Compensation is attribution, never estimation
+When a discrepancy must be repaid, each unit is **attributed to authoritative state** — per order, and per user via an economic identity:
+
+> **owed = real inflows (on-chain deposits + entitlements) − outflows (withdrawals) − current authoritative holdings**
+
+— all evaluated in authoritative units. Every credit is written under an **idempotent key** and **re-verified live against its target** afterward. The aggregate Σ-difference is **never** minted, because (per failure mode 5) a credit written to fix drift is a ledger row that would otherwise re-enter the very sum it was meant to close. This also caps naïve per-surface figures: a single ledger's local shortfall is only *real* to the extent the whole-user identity confirms it.
+
+## The one-line takeaway
+
+> A ledger bug is almost never a theft — it is an assumption ("money is just a number," "the surfaces agree," "recovery is exact," "credit the difference") that held until it didn't. The job is to make each assumption a **checked invariant** before it fails, not after.
+
+---
+
+See also: [Balances](Balances.md) · [Order Reconciliation](Order-Reconciliation.md) · [Deposits & Withdrawals](Deposits-and-Withdrawals.md) · [Architecture](Architecture.md) · [Perp Adversarial Lessons](Perp-Adversarial-Lessons.md) · [Glossary](Glossary.md).
